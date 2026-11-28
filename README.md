@@ -5,7 +5,7 @@
 
 ---
 ### This is the Wiki, Issue Tracker, and another area to view and get my mods!
-> To visit the wiki, [click on this link](https://arvostudios-proot.github.io/AmethystBound/)
+> To visit the wiki, [click on this link](https://arvorennix.github.io/AmethystBound/)
 
 ---
 
