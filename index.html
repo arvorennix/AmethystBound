@@ -215,7 +215,7 @@
     button:active, .catalog-item:active { transform: scale(.97); }
     @keyframes amethystSoftPulse { 0% { box-shadow: 0 0 0 0 rgba(192,132,252,.7); } 60% { box-shadow: 0 0 0 10px rgba(157,78,221,0); } 100% { box-shadow: 0 0 0 0 rgba(157,78,221,0); } }
     .pulse-soft { animation: amethystSoftPulse 1.4s ease 2; }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } .float-slow, .dyn-dot, .animate-pulse { animation: none !important; } }
 
     /* ==================== TARGET PULSE HIGHLIGHT ON JUMP ==================== */
     @keyframes amethystTargetPulse {
@@ -536,7 +536,7 @@
             <path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.5 8 12 11.7 5.5 8 12 4.3zm-7 5.4l6 3.4v6.6l-6-3.4V9.7zm8 10v-6.6l6-3.4v6.6l-6 3.4z"/>
           </svg>
           <span>Modrinth</span>
-          <span class="hidden md:inline-block px-1.5 py-0.5 text-[10px] rounded bg-black/25 text-amethyst-100 font-medium">Under Review</span>
+          <span class="hidden md:inline-block px-1.5 py-0.5 text-[10px] rounded bg-black/25 text-amethyst-100 font-medium">Unlisted by Staff</span>
         </a>
       </div>
     </div>
@@ -674,7 +674,7 @@
                     Vanilla-Friendly
                   </span>
                   <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                    Under Review on Modrinth
+                    Unlisted by Staff on Modrinth
                   </span>
                 </div>
               </div>
@@ -689,6 +689,20 @@
                 <span>View on Modrinth</span>
               </a>
             </div>
+          </div>
+        </div>
+
+        <!-- TEMPORARY NOTICE: remove this whole card once the mod is public on Modrinth again -->
+        <div id="unlisted-notice" class="rounded-2xl bg-amber-500/10 border border-amber-500/35 p-5 sm:p-6 flex items-start gap-3.5">
+          <svg class="w-6 h-6 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <h3 class="text-sm sm:text-base font-bold text-amber-300">Why is Amethyst Bound unlisted?</h3>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-200 border border-amber-500/35">Temporary Notice</span>
+            </div>
+            <p class="text-xs sm:text-sm text-amber-100/85 leading-relaxed">
+              Amethyst Bound is currently <strong>unlisted by the Modrinth staff</strong> because one of its versions contained metadata errors. Those errors have been corrected as quickly as possible. It is not yet clear whether anything else needs to be changed, so a message has been sent to the moderators to find out. Once the review is complete, the mod should return to public listing and will be searchable on Modrinth as normal. Thank you for your patience!
+            </p>
           </div>
         </div>
 
@@ -906,14 +920,14 @@
             </div>
           </div>
 
-          <div id="itemsCatalogGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-4">
+          <div id="itemsCatalogGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-4 items-start">
 
             <!-- 1. Amethyst Sword -->
             <div id="card-item-sword" data-item-id="sword" data-category="tools" role="button" tabindex="0" class="catalog-item group cursor-pointer p-4 rounded-xl bg-modrinth-bg border border-modrinth-border hover:border-amethyst-500/70 hover:bg-modrinth-elevated/50 transition flex items-start gap-3.5 min-w-0">
               <div class="w-16 h-16 shrink-0 rounded-xl asset-frame p-2.5 flex items-center justify-center group-hover:scale-105 transition">
                 <img src="images/item-sword.png" alt="Amethyst Sword" class="w-full h-full object-contain pixelated-art" onerror="this.style.opacity='0'" />
               </div>
-              <div class="min-w-0 flex-1 flex flex-col justify-between">
+              <div class="min-w-0 flex-1 flex flex-col">
                 <div>
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm font-bold text-white group-hover:text-amethyst-300 transition truncate">Amethyst Sword</h3>
@@ -933,7 +947,7 @@
               <div class="w-16 h-16 shrink-0 rounded-xl asset-frame p-2.5 flex items-center justify-center group-hover:scale-105 transition">
                 <img src="images/item-dagger.png" alt="Amethyst Dagger" class="w-full h-full object-contain pixelated-art" onerror="this.style.opacity='0'" />
               </div>
-              <div class="min-w-0 flex-1 flex flex-col justify-between">
+              <div class="min-w-0 flex-1 flex flex-col">
                 <div>
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm font-bold text-white group-hover:text-amethyst-300 transition truncate">Amethyst Dagger</h3>
@@ -953,7 +967,7 @@
               <div class="w-16 h-16 shrink-0 rounded-xl asset-frame p-2.5 flex items-center justify-center group-hover:scale-105 transition">
                 <img src="images/item-pickaxe.png" alt="Amethyst Pickaxe" class="w-full h-full object-contain pixelated-art" onerror="this.style.opacity='0'" />
               </div>
-              <div class="min-w-0 flex-1 flex flex-col justify-between">
+              <div class="min-w-0 flex-1 flex flex-col">
                 <div>
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm font-bold text-white group-hover:text-amethyst-300 transition truncate">Amethyst Pickaxe</h3>
@@ -973,7 +987,7 @@
               <div class="w-16 h-16 shrink-0 rounded-xl asset-frame p-2.5 flex items-center justify-center group-hover:scale-105 transition">
                 <img src="images/item-axe.png" alt="Amethyst Axe" class="w-full h-full object-contain pixelated-art" onerror="this.style.opacity='0'" />
               </div>
-              <div class="min-w-0 flex-1 flex flex-col justify-between">
+              <div class="min-w-0 flex-1 flex flex-col">
                 <div>
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm font-bold text-white group-hover:text-amethyst-300 transition truncate">Amethyst Axe</h3>
@@ -993,7 +1007,7 @@
               <div class="w-16 h-16 shrink-0 rounded-xl asset-frame p-2.5 flex items-center justify-center group-hover:scale-105 transition">
                 <img src="images/item-shovel.png" alt="Amethyst Shovel" class="w-full h-full object-contain pixelated-art" onerror="this.style.opacity='0'" />
               </div>
-              <div class="min-w-0 flex-1 flex flex-col justify-between">
+              <div class="min-w-0 flex-1 flex flex-col">
                 <div>
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm font-bold text-white group-hover:text-amethyst-300 transition truncate">Amethyst Shovel</h3>
@@ -1013,7 +1027,7 @@
               <div class="w-16 h-16 shrink-0 rounded-xl asset-frame p-2.5 flex items-center justify-center group-hover:scale-105 transition">
                 <img src="images/item-hoe.png" alt="Amethyst Hoe" class="w-full h-full object-contain pixelated-art" onerror="this.style.opacity='0'" />
               </div>
-              <div class="min-w-0 flex-1 flex flex-col justify-between">
+              <div class="min-w-0 flex-1 flex flex-col">
                 <div>
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm font-bold text-white group-hover:text-amethyst-300 transition truncate">Amethyst Hoe</h3>
@@ -1033,7 +1047,7 @@
               <div class="w-16 h-16 shrink-0 rounded-xl asset-frame p-2.5 flex items-center justify-center group-hover:scale-105 transition">
                 <img src="images/item-helmet.png" alt="Amethyst Helmet" class="w-full h-full object-contain pixelated-art" onerror="this.style.opacity='0'" />
               </div>
-              <div class="min-w-0 flex-1 flex flex-col justify-between">
+              <div class="min-w-0 flex-1 flex flex-col">
                 <div>
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm font-bold text-white group-hover:text-amethyst-300 transition truncate">Amethyst Helmet</h3>
@@ -1053,7 +1067,7 @@
               <div class="w-16 h-16 shrink-0 rounded-xl asset-frame p-2.5 flex items-center justify-center group-hover:scale-105 transition">
                 <img src="images/item-chestplate.png" alt="Amethyst Chestplate" class="w-full h-full object-contain pixelated-art" onerror="this.style.opacity='0'" />
               </div>
-              <div class="min-w-0 flex-1 flex flex-col justify-between">
+              <div class="min-w-0 flex-1 flex flex-col">
                 <div>
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm font-bold text-white group-hover:text-amethyst-300 transition truncate">Amethyst Chestplate</h3>
@@ -1073,7 +1087,7 @@
               <div class="w-16 h-16 shrink-0 rounded-xl asset-frame p-2.5 flex items-center justify-center group-hover:scale-105 transition">
                 <img src="images/item-leggings.png" alt="Amethyst Leggings" class="w-full h-full object-contain pixelated-art" onerror="this.style.opacity='0'" />
               </div>
-              <div class="min-w-0 flex-1 flex flex-col justify-between">
+              <div class="min-w-0 flex-1 flex flex-col">
                 <div>
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm font-bold text-white group-hover:text-amethyst-300 transition truncate">Amethyst Leggings</h3>
@@ -1093,7 +1107,7 @@
               <div class="w-16 h-16 shrink-0 rounded-xl asset-frame p-2.5 flex items-center justify-center group-hover:scale-105 transition">
                 <img src="images/item-boots.png" alt="Amethyst Boots" class="w-full h-full object-contain pixelated-art" onerror="this.style.opacity='0'" />
               </div>
-              <div class="min-w-0 flex-1 flex flex-col justify-between">
+              <div class="min-w-0 flex-1 flex flex-col">
                 <div>
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm font-bold text-white group-hover:text-amethyst-300 transition truncate">Amethyst Boots</h3>
@@ -1113,7 +1127,7 @@
               <div class="w-16 h-16 shrink-0 rounded-xl asset-frame p-2.5 flex items-center justify-center group-hover:scale-105 transition">
                 <img src="images/item-horsearmor.png" alt="Amethyst Horse Armor" class="w-full h-full object-contain pixelated-art" onerror="this.style.opacity='0'" />
               </div>
-              <div class="min-w-0 flex-1 flex flex-col justify-between">
+              <div class="min-w-0 flex-1 flex flex-col">
                 <div>
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm font-bold text-white group-hover:text-amethyst-300 transition truncate">Amethyst Horse Armor</h3>
@@ -1133,7 +1147,7 @@
               <div class="w-16 h-16 shrink-0 rounded-xl asset-frame p-2.5 flex items-center justify-center group-hover:scale-105 transition">
                 <img src="images/item-nautilus.png" alt="Amethyst Nautilus Armor" class="w-full h-full object-contain pixelated-art" onerror="this.style.opacity='0'" />
               </div>
-              <div class="min-w-0 flex-1 flex flex-col justify-between">
+              <div class="min-w-0 flex-1 flex flex-col">
                 <div>
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm font-bold text-white group-hover:text-amethyst-300 transition truncate">Amethyst Nautilus Armor</h3>
@@ -1153,7 +1167,7 @@
               <div class="w-16 h-16 shrink-0 rounded-xl asset-frame p-2.5 flex items-center justify-center group-hover:scale-105 transition">
                 <img src="images/amethyst-sliver.png" alt="Amethyst Sliver" class="w-full h-full object-contain pixelated-art" onerror="this.style.opacity='0'" />
               </div>
-              <div class="min-w-0 flex-1 flex flex-col justify-between">
+              <div class="min-w-0 flex-1 flex flex-col">
                 <div>
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm font-bold text-white group-hover:text-amethyst-300 transition truncate">Amethyst Sliver</h3>
@@ -1173,7 +1187,7 @@
               <div class="w-16 h-16 shrink-0 rounded-xl asset-frame p-2.5 flex items-center justify-center group-hover:scale-105 transition">
                 <img src="images/amethyst-torch.png" alt="Amethyst Torch" class="w-full h-full object-contain pixelated-art" onerror="this.style.opacity='0'" />
               </div>
-              <div class="min-w-0 flex-1 flex flex-col justify-between">
+              <div class="min-w-0 flex-1 flex flex-col">
                 <div>
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm font-bold text-white group-hover:text-amethyst-300 transition truncate">Amethyst Torch</h3>
@@ -1193,7 +1207,7 @@
               <div class="w-16 h-16 shrink-0 rounded-xl asset-frame p-2.5 flex items-center justify-center group-hover:scale-105 transition">
                 <img src="images/amethyst-lantern.png" alt="Amethyst Lantern" class="w-full h-full object-contain pixelated-art" onerror="this.style.opacity='0'" />
               </div>
-              <div class="min-w-0 flex-1 flex flex-col justify-between">
+              <div class="min-w-0 flex-1 flex flex-col">
                 <div>
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm font-bold text-white group-hover:text-amethyst-300 transition truncate">Amethyst Lantern</h3>
@@ -1213,7 +1227,7 @@
               <div class="w-16 h-16 shrink-0 rounded-xl asset-frame p-2.5 flex items-center justify-center group-hover:scale-105 transition">
                 <img src="images/amethyst-bulb.png" alt="Amethyst Bulb" class="w-full h-full object-contain pixelated-art" onerror="this.style.opacity='0'" />
               </div>
-              <div class="min-w-0 flex-1 flex flex-col justify-between">
+              <div class="min-w-0 flex-1 flex flex-col">
                 <div>
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm font-bold text-white group-hover:text-amethyst-300 transition truncate">Amethyst Bulb</h3>
@@ -1479,9 +1493,9 @@
                 </div>
                 <div class="min-w-0">
                   <div class="flex flex-wrap items-center gap-2 mb-0.5">
-                    <h3 class="text-base sm:text-lg font-bold text-white">Amethyst Bound: Java Edition | 3D Tools Add-on</h3>
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/35">
-                      Under Review
+                    <h3 class="text-base sm:text-lg font-bold text-white">Amethyst Bound 3D Tools Addon</h3>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/35">
+                      Public
                     </span>
                   </div>
                   <p class="text-xs text-modrinth-muted">Official Resource Pack Add-on by @arvorennix</p>
@@ -1699,11 +1713,11 @@
               </svg>
               Last Wiki Updated
             </span>
-            <span class="px-2 py-0.5 rounded-md bg-amethyst-500/20 text-amethyst-300 font-mono text-[10px] font-semibold">Wiki v2.5</span>
+            <span class="px-2 py-0.5 rounded-md bg-amethyst-500/20 text-amethyst-300 font-mono text-[10px] font-semibold">Wiki v2.6</span>
           </div>
-          <div class="text-sm font-bold text-white">November 18, 2026</div>
+          <div class="text-sm font-bold text-white">November 27, 2026</div>
           <p class="text-xs text-modrinth-muted mt-1 leading-relaxed">
-            Added the Amethyst Sliver, Amethyst Torch (Coal &amp; Charcoal recipes), Amethyst Lantern and Amethyst Bulb, four new lighting advancements, and a new &ldquo;05 &bull; Lights&rdquo; gallery panel.</p>
+            Amethyst Bound is now marked &ldquo;Unlisted by Staff&rdquo; with a temporary notice explaining why. The Amethyst Bound 3D Tools Addon is now marked Public and renamed. Fixed animations running far too fast for some visitors, and fixed oversized empty space in item cards.</p>
         </div>
 
         <!-- Creator & Socials Card -->
@@ -2303,10 +2317,10 @@
         {
           id: '3d-addon',
           isItem: false,
-          name: '3D Tools Add-on',
+          name: 'Amethyst Bound 3D Tools Addon',
           category: 'Resource Pack',
-          rarity: 'Under Review',
-          rarityStyle: 'bg-amber-500/20 text-amber-200 border-amber-500/40',
+          rarity: 'Public',
+          rarityStyle: 'bg-emerald-500/20 text-emerald-200 border-emerald-500/40',
           icon: 'images/resource-icon.png',
           tier: 'Companion Resource Pack',
           recipeText: '2D vs. 3D Comparison Slider',
