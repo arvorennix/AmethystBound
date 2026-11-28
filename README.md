@@ -20,14 +20,14 @@
 -  Any special Items besides the dagger... yet
 -  Spear (Had multiple issues trying to make this, Ill try to fix that)
 -  Compatibility with armor trims
--  Lights, Blocks, other Items... (Im not spoiling!)
+-  Blocks, other Items... (Im not spoiling!)
 ---
 ### Dependencies
 -  **Fabric API**: *Without this, the mod **Will Not** work!*
 
 ---
 ### **Whats Next:**
--  Amethyst Light blocks
+-  Armor Trims & More Weapons
 -  Bug fixes for certain mechanics
 -  More Advancements
 
@@ -35,7 +35,7 @@
 > Amethyst Bound: Java Edition | 3D Tools Add-on 
 > *This mod gives the tools in this mod a vanilla friendly 3D look!*
 > 
-> **This resource pack is under review, so its not available... Yet!**
+> **This resource pack is publically available! [Click this link to see it!](https://modrinth.com/resourcepack/amethyst-bound-3d-tools)**
 
 ---
 #### Bugs, Feedback & Modpacks
